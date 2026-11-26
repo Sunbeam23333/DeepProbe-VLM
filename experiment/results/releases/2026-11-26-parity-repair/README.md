@@ -23,3 +23,24 @@ Repair archives and important assets are published in the
 [ModelScope repository](https://modelscope.ai/models/JasonJin/DeepProbe-VLM/files),
 under `releases/2026-11-26-parity-repair/`. Root-cause detail is in
 [the operations report](../../../docs/operations/TOKEN_PARITY_DIAGNOSTIC_20261123.md).
+
+
+## Publication verified
+
+The ModelScope release contains 19 payload/manifest files (142,089,386 bytes),
+all verified with complete GET/SHA256 readback. Its completion receipt and root
+model card were also downloaded and verified. See
+[the published paths and hashes](MODELSCOPE_PUBLICATION.json).
+
+The release includes a direct 26.24 MB R4 projector download with provenance,
+a 34.52 MB package of actual inputs (32 samples, 30 unique media files),
+source archives and preserved failed/intermediate diagnostic evidence.
+The projector is not a standalone full model. The 7.48 GB full R4 checkpoint's
+20-file inventory matches the checkpoint used for the accepted repair, and its
+full weights remain in verified migration shards.
+
+The 420 critical existing shards (107,934,213,855 source bytes) were reconciled
+against historical full-GET/SHA receipts and current remote sizes/hashes.
+They cover seven accepted final checkpoints, checkpoint718, training manifests
+and media, frame caches, base assets and evaluation results. This does not
+complete the original 877-shard migration. No new training weights were created.

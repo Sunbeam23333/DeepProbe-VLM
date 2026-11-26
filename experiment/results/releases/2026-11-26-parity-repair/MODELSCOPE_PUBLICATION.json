@@ -1,0 +1,144 @@
+{
+  "status": "ALL_RELEASE_FILES_FULL_GET_SHA256_VERIFIED",
+  "utc": "2026-11-26T11:18:45.915441+00:00",
+  "files": [
+    {
+      "path": "releases/2026-11-26-parity-repair/README.md",
+      "bytes": 2990,
+      "sha256": "4788d4f90775b14f3fbec4ef2d9127aec8f8a0abbb89502bf126f0d1b5ab54fb",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:17:09.426814+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/code-4c191512.tar.gz",
+      "bytes": 3346799,
+      "sha256": "c8ea0e9f226f7065db1579d056c90240f69d4ae389cddc03ec31db09383f9865",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:17:15.211010+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/CRITICAL_ASSETS_INDEX.json",
+      "bytes": 170882,
+      "sha256": "95ccb2bd4343122da534e187904a0285a37c17609e14edf46dd7950ad7065e37",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:17:22.152758+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/FROZEN_INPUTS_32.tar.gz",
+      "bytes": 34518172,
+      "sha256": "5ec3dfe38a453a8e1eb486c238dd4049c00e497a83ba5e13e2c38d2434348c17",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:17:38.377635+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/repair-v3-source-and-evidence.tar.gz",
+      "bytes": 327971,
+      "sha256": "b7563a165bb3c8a17b814c37828d407f2572f83d8f2410d41ab36a02295badec",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:17:46.702141+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/repair-v5-source-and-evidence.tar.gz",
+      "bytes": 617871,
+      "sha256": "6aedaa3b76328f93059cdf9f21f71d0ef57e18ac5894557c46139a549fb1ad8e",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:17:53.518659+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/repair-v4-failure-evidence.tar.gz",
+      "bytes": 76696580,
+      "sha256": "ba6b028ab8e30326d23ddf9a869ed342ba5e0bd48140e9da170c513ab21b9111",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:06.739130+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/CACHED_OPTIMIZATION_RESULTS.json",
+      "bytes": 20701,
+      "sha256": "5d3aa193b6455a3988ffa5b8914ff5b3bc3762194bb3d9694c51a432c48f008f",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:08.882801+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/FUNCTIONAL_ACCEPTANCE.json",
+      "bytes": 1254,
+      "sha256": "3da9bb72b8dbc4d5c883a5c13ba0f4f4dd201253e0a1605c1e99b21984c6c545",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:10.943733+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/GPU_TESTS.txt",
+      "bytes": 100,
+      "sha256": "db60ff0f2350acc0f9501c150c63a14cab27e8957c37c4d5b747da349e7ce645",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:12.896625+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/MANIFEST.json",
+      "bytes": 876,
+      "sha256": "824233d6235a35042ff5b43e2238869bf99194837eb607c2aa7cc40ba96d3c3a",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:14.770847+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/NO_CACHE_RESULTS.json",
+      "bytes": 6973,
+      "sha256": "5be46091bca4761244154032f997f0a4bc1d190dabf09b8c0388f0672fe59355",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:16.707236+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/NO_CACHE_TOKENS.jsonl",
+      "bytes": 21417,
+      "sha256": "c86816350f872ab694b6d98752c29d8e13a8f49323b55b4d14f93080308265f5",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:18.814311+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/public-summary/README.md",
+      "bytes": 1524,
+      "sha256": "d05414d53cab45e814b3ae0b72531cc56c2fab36c18384116241e489a29c92ec",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:20.720469+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/key-assets/ouro-r4-s17-sft/CHECKPOINT_INDEX.json",
+      "bytes": 6277,
+      "sha256": "0b88efb77645166df4f60ee79eac7774a48a9c6b651a3bbd64dfea3a3065ad8f",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:22.688280+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/key-assets/ouro-r4-s17-sft/deepprobe_config.json",
+      "bytes": 624,
+      "sha256": "f331d54d715656d8320eb88c7ff944962fd202b3a6957313bc22cc116ce124ed",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:24.615495+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/key-assets/ouro-r4-s17-sft/projector.safetensors",
+      "bytes": 26235884,
+      "sha256": "1abba806fb0d1e4c86a0d339c2665c70b6cf0c49b8d25ba3987476c592dbafd6",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:34.979315+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/key-assets/ouro-r4-s17-sft/training_provenance.json",
+      "bytes": 108726,
+      "sha256": "50cea82cd0ac1a899976103385a954d0b4e113364cc94fc3f983418dd2de7fa7",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:43.982500+00:00"
+    },
+    {
+      "path": "releases/2026-11-26-parity-repair/MANIFEST.json",
+      "bytes": 3765,
+      "sha256": "3a45b769385f9027e52b7284fd03b22557481e888cc2a5b641fa4aabd913f6d2",
+      "status": "FULL_GET_SHA256_VERIFIED",
+      "verified_utc": "2026-11-26T11:18:45.910125+00:00"
+    }
+  ],
+  "github_commit": "4c1915120922d75524af6ee7429086fb2a26ab94",
+  "critical_existing_shards": 420,
+  "new_training_weights": false,
+  "full_migration_complete": false,
+  "scientific_suite_complete": false
+}

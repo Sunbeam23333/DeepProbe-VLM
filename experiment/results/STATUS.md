@@ -1,4 +1,23 @@
-# Experiment status — 2026-11-21
+# Experiment status — 2026-11-26
+
+## Inference parity repaired — November 26, 17:00 Beijing
+
+All 32 original no-cache free-running outputs now match the unchanged historical
+reference exactly. The allocated B300 job exited successfully and all 20 GPU
+regressions passed. V5 supplies no-cache acceptance; v3 supplies 32/32 acceptance
+for last-token projection, hybrid pooling and their combination. Precision,
+checkpoint, sample selection and exact-token gate are unchanged.
+
+This was an inference-code repair, with no new training weights. The changed
+hybrid pool and partitioned stateless recomputation require new latency/cost
+measurements; original failed runs remain failed. Training has not resumed and
+the scientific suite is incomplete. See [repair results and token records](releases/2026-11-26-parity-repair/README.md).
+
+ModelScope's 420 critical shards (about 108 GB source bytes) covering accepted
+weights, checkpoint718, training data, frame caches and evaluation outputs
+match their historical full-GET SHA256 receipts in current remote size/SHA.
+The full 877-shard migration remains unaccepted; original benchmark archives
+are incomplete. The user-paused periodic monitor remains paused.
 
 ## R4 latency parity failure — November 21, 23:30 Beijing snapshot
 

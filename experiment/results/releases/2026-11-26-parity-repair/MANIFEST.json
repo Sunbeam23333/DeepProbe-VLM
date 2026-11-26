@@ -15,6 +15,11 @@
     "sha256": "db60ff0f2350acc0f9501c150c63a14cab27e8957c37c4d5b747da349e7ce645"
   },
   {
+    "path": "MODELSCOPE_PUBLICATION.json",
+    "bytes": 6130,
+    "sha256": "98f23d7c6689045a9ba73aacef1ed8aa08fc1e77fdcead5d733ea5df5dc46f13"
+  },
+  {
     "path": "NO_CACHE_RESULTS.json",
     "bytes": 6973,
     "sha256": "5be46091bca4761244154032f997f0a4bc1d190dabf09b8c0388f0672fe59355"
@@ -26,7 +31,7 @@
   },
   {
     "path": "README.md",
-    "bytes": 1524,
-    "sha256": "d05414d53cab45e814b3ae0b72531cc56c2fab36c18384116241e489a29c92ec"
+    "bytes": 2644,
+    "sha256": "f82ef2ee6274178fc3d2b475e6e98ad1b880d1b8617132489227eb3a6a4538c0"
   }
 ]
