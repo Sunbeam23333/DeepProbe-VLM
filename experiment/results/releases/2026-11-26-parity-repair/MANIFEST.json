@@ -1,0 +1,32 @@
+[
+  {
+    "path": "CACHED_OPTIMIZATION_RESULTS.json",
+    "bytes": 20701,
+    "sha256": "5d3aa193b6455a3988ffa5b8914ff5b3bc3762194bb3d9694c51a432c48f008f"
+  },
+  {
+    "path": "FUNCTIONAL_ACCEPTANCE.json",
+    "bytes": 1254,
+    "sha256": "3da9bb72b8dbc4d5c883a5c13ba0f4f4dd201253e0a1605c1e99b21984c6c545"
+  },
+  {
+    "path": "GPU_TESTS.txt",
+    "bytes": 100,
+    "sha256": "db60ff0f2350acc0f9501c150c63a14cab27e8957c37c4d5b747da349e7ce645"
+  },
+  {
+    "path": "NO_CACHE_RESULTS.json",
+    "bytes": 6973,
+    "sha256": "5be46091bca4761244154032f997f0a4bc1d190dabf09b8c0388f0672fe59355"
+  },
+  {
+    "path": "NO_CACHE_TOKENS.jsonl",
+    "bytes": 21417,
+    "sha256": "c86816350f872ab694b6d98752c29d8e13a8f49323b55b4d14f93080308265f5"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1524,
+    "sha256": "d05414d53cab45e814b3ae0b72531cc56c2fab36c18384116241e489a29c92ec"
+  }
+]

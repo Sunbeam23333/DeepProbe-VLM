@@ -1,0 +1,679 @@
+{
+  "latency_acceptance": false,
+  "results": [
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:02e3eb79f118028ab9637951"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:02e3eb79f118028ab9637951"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:02e3eb79f118028ab9637951"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:80115c5866b7d3965bf51ee4"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:80115c5866b7d3965bf51ee4"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:80115c5866b7d3965bf51ee4"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:d4fd5eee6c091f0189f7df99"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:d4fd5eee6c091f0189f7df99"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:d4fd5eee6c091f0189f7df99"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:b2d872ef8e5471af3db2c904"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:b2d872ef8e5471af3db2c904"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:b2d872ef8e5471af3db2c904"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:1ce15708d7785ecc20785c68"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:1ce15708d7785ecc20785c68"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:1ce15708d7785ecc20785c68"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:460d08e48191fe35ab3bf758"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:460d08e48191fe35ab3bf758"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:460d08e48191fe35ab3bf758"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:8aeccc0ddab5876fa1175ccb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:8aeccc0ddab5876fa1175ccb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:8aeccc0ddab5876fa1175ccb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:312ff3a6692bdc675ec217fb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:312ff3a6692bdc675ec217fb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:312ff3a6692bdc675ec217fb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:920c27d1052f57d7fcfe8675"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:920c27d1052f57d7fcfe8675"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:920c27d1052f57d7fcfe8675"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:8862b20a5ab053a160bf8665"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:8862b20a5ab053a160bf8665"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:8862b20a5ab053a160bf8665"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:bac502b28d25708bc16972cb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:bac502b28d25708bc16972cb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:bac502b28d25708bc16972cb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:9467dcd86baa16bffeab560e"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:9467dcd86baa16bffeab560e"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:9467dcd86baa16bffeab560e"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:7672c10b13c362a0696ca328"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:7672c10b13c362a0696ca328"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:7672c10b13c362a0696ca328"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:8dcf22c74ddd6786243e1dbe"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:8dcf22c74ddd6786243e1dbe"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:8dcf22c74ddd6786243e1dbe"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:5da8c75441ebdc4d007a2fcb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:5da8c75441ebdc4d007a2fcb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:5da8c75441ebdc4d007a2fcb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:c08c3763665ef457dea2be9d"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:c08c3763665ef457dea2be9d"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:c08c3763665ef457dea2be9d"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:4e39a9b7a021192c4c6b309e"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:4e39a9b7a021192c4c6b309e"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:4e39a9b7a021192c4c6b309e"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:e166cfa9d167841fb74851de"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:e166cfa9d167841fb74851de"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:e166cfa9d167841fb74851de"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:fcb2e234a0ca5032de03c700"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:fcb2e234a0ca5032de03c700"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:fcb2e234a0ca5032de03c700"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:30858209e94b953f11f4efc0"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:30858209e94b953f11f4efc0"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:30858209e94b953f11f4efc0"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:9160588945808e8072a4fba7"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:9160588945808e8072a4fba7"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:9160588945808e8072a4fba7"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:aefef65a391d06cd661a827c"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:aefef65a391d06cd661a827c"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:aefef65a391d06cd661a827c"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:280f8bb8e5fe257aea605c07"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:280f8bb8e5fe257aea605c07"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:280f8bb8e5fe257aea605c07"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:9b6bef9c66673a0a8001e3e7"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:9b6bef9c66673a0a8001e3e7"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:9b6bef9c66673a0a8001e3e7"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:66e9f86ef833633e33a72d99"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:66e9f86ef833633e33a72d99"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:66e9f86ef833633e33a72d99"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:eb8ac1057d3d1919e860a521"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:eb8ac1057d3d1919e860a521"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:eb8ac1057d3d1919e860a521"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:024040f60eaf124f757c4539"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:024040f60eaf124f757c4539"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:024040f60eaf124f757c4539"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:a06f803cf69b0977b82abd8c"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:a06f803cf69b0977b82abd8c"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:a06f803cf69b0977b82abd8c"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:2ed4fff378ded486c623d51f"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:2ed4fff378ded486c623d51f"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:2ed4fff378ded486c623d51f"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:00954ea734e3a089d2cd53f8"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:00954ea734e3a089d2cd53f8"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:00954ea734e3a089d2cd53f8"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:f1e1c327bd6e38b4c4bd87ae"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:f1e1c327bd6e38b4c4bd87ae"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:f1e1c327bd6e38b4c4bd87ae"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "last_token",
+      "sample_id": "llava:5ab2d55a5e32a4c649713dcb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "triton_pool",
+      "sample_id": "llava:5ab2d55a5e32a4c649713dcb"
+    },
+    {
+      "exact_free_running_parity": true,
+      "first_token_difference": null,
+      "historical_reference_matches": true,
+      "mode": "both",
+      "sample_id": "llava:5ab2d55a5e32a4c649713dcb"
+    }
+  ],
+  "root_cause_proven": false,
+  "status": "PAIRED_DIAGNOSTIC_COMPLETE"
+}

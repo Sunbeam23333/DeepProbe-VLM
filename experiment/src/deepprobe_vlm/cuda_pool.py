@@ -1,6 +1,6 @@
-"""Explicit inference-only CUDA weighted spatial pooling.
+"""Explicit inference-only hybrid Triton/PyTorch weighted spatial pooling.
 
-Importing this module never imports Triton or initializes CUDA. The accelerated
+Importing this module never imports Triton or initializes CUDA. The hybrid
 entry point has no fallback: unsupported input, missing Triton and launch errors
 fail visibly. Gate, sigmoid, clamping and projection remain with the caller.
 """
@@ -14,6 +14,18 @@ import torch
 
 
 _LAUNCH = threading.local()
+
+
+def _allocate_output(states, grid):
+    """Match reference pooling's [N,C,G*G] storage, viewed as [N,G*G,C].
+
+    Layout is part of the downstream numerical contract: a contiguous NGC
+    tensor selects a fused addmm in nn.Linear, whereas the reference view
+    uses matmul followed by a separately rounded bias addition in BF16.
+    """
+    frames, _, channels = states.shape
+    return torch.empty((frames, channels, grid * grid), device=states.device,
+                       dtype=torch.float32).transpose(1, 2)
 
 
 def _validate_inputs(states, weights, grid, *, require_cuda):
@@ -38,11 +50,6 @@ def _validate_inputs(states, weights, grid, *, require_cuda):
         raise ValueError("states and weights must be contiguous; no implicit copy")
     if require_cuda and states.device.type != "cuda":
         raise ValueError("the Triton pooling backend requires CUDA tensors")
-    if require_cuda:
-        longest_bin = max(((i + 1) * side + grid - 1) // grid - i * side // grid
-                          for i in range(grid))
-        if longest_bin * longest_bin > 1024:
-            raise ValueError("Triton pooling supports at most 1024 pixels per bin; no fallback")
     return side
 
 
@@ -55,8 +62,18 @@ autograd and is also usable in CPU numerical contract tests.
     """
     side = _validate_inputs(states, weights, grid, require_cuda=False)
     with torch.autocast(device_type=states.device.type, enabled=False):
-        values = (states.float() * weights).transpose(1, 2).reshape(states.shape[0], -1, side, side)
-        spatial_weights = weights.transpose(1, 2).reshape(states.shape[0], 1, side, side)
+        return _reference_order_reduction(states.float() * weights, weights, grid, side)
+
+
+def _reference_order_reduction(weighted_states, weights, grid, side):
+    """Same strides, bin normalization and FP32 matmuls as SpatialPoolProjector.
+
+    Used explicitly by the hybrid backend too. A direct sum/divide reduction
+    is algebraically equivalent but changes rounding before the BF16 projector.
+    """
+    with torch.autocast(device_type=weighted_states.device.type, enabled=False):
+        values = weighted_states.transpose(1, 2).reshape(weights.shape[0], -1, side, side)
+        spatial_weights = weights.transpose(1, 2).reshape(weights.shape[0], 1, side, side)
         bins = values.new_zeros((grid, side))
         for index in range(grid):
             start = index * side // grid
@@ -68,14 +85,15 @@ autograd and is also usable in CPU numerical contract tests.
 
 
 def weighted_spatial_pool(states, weights, grid):
-    """Return CUDA FP32 [N,G*G,C] pooling without changing spatial bin semantics.
+    """Return CUDA FP32 pooling with Triton multiplication and reference-order matmuls.
 
 This entry point is inference-only and requires an explicit no_grad or
 inference_mode context. It neither detaches training tensors nor supplies a
 backward implementation. Finite, strictly positive weights are an input
 precondition; checking their values would add a host/device synchronization to
 every call. The benchmark validates this precondition outside its timings.
-Each spatial bin is bounded to 1024 pixels to keep the reduction tile bounded.
+The explicit hybrid algorithm preserves reference arithmetic and layout. It is
+not a fully fused Triton reduction and makes no speedup claim.
     """
     _LAUNCH.last = None
     if torch.is_grad_enabled():

@@ -208,7 +208,7 @@ def execute(args, settings):
                 prof.export_chrome_trace(str(trace))
                 data = json.loads(trace.read_text())
                 names = [e.get("name", "") for e in data.get("traceEvents", []) if e.get("cat") == "kernel"]
-                matched = sorted({name for name in names if "weighted_spatial_pool_kernel" in name})
+                matched = sorted({name for name in names if launch["kernel_function"] in name})
                 profile = {"requested": True, "performed": True, "included_in_measurements": False,
                            "cuda_kernel_events": len(names), "triton_kernel_names": matched,
                            "actual_triton_kernel_event_present": bool(matched),

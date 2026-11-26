@@ -22,6 +22,65 @@ OURO_REVISION = "574fa66cb8bf5abdc979642d01cf2b79b16bfab1"
 SIGLIP_REVISION = "9fdffc58afc957d1a03a25b10dba0329ab15c2a3"
 
 
+# Preserve callable identity even when diagnostic observers wrap F.sdpa.
+_NATIVE_SDPA = F.scaled_dot_product_attention
+_NATIVE_LINEAR = F.linear
+
+
+class _ReferencePartitionedRecompute(torch.overrides.TorchFunctionMode):
+    """Recompute every prefix without KV reuse, preserving decode partitions.
+
+    BF16 cuDNN full-query and one-query attention differ in rounding. Linear
+    dispatch and FP32 RMSNorm reductions also depend on row count. Keep the original prompt together,
+    then compute each generated position with the reference's single-row
+    kernels. The scope is thread-local; no global function patch or KV cache
+    is installed. This intentionally changes the uncached algorithm and cost.
+    """
+    def __init__(self, prompt_length, sequence_length):
+        self.prompt_length = prompt_length
+        self.sequence_length = sequence_length
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = {} if kwargs is None else kwargs
+        if func in (torch.mean, torch.Tensor.mean):
+            value = args[0]
+            dimension = kwargs.get("dim", args[1] if len(args) > 1 else None)
+            if (value.ndim == 3 and value.shape[1] == self.sequence_length
+                    and dimension in (-1, 2, (-1,), (2,))):
+                # RMSNorm's FP32 reduction also selects a different CUDA
+                # accumulation tree for one row versus many rows. Preserve
+                # that reference partition before BF16 normalization rounds.
+                chunks = [value[:, :self.prompt_length]] + [
+                    value[:, i:i+1] for i in range(self.prompt_length, self.sequence_length)]
+                return torch.cat([func(chunk, *args[1:], **kwargs) for chunk in chunks], dim=1)
+        if func is _NATIVE_LINEAR:
+            value = args[0]
+            if value.ndim == 3 and value.shape[1] == self.sequence_length:
+                chunks = [value[:, :self.prompt_length]] + [
+                    value[:, i:i+1] for i in range(self.prompt_length, self.sequence_length)]
+                return torch.cat([func(chunk, *args[1:], **kwargs) for chunk in chunks], dim=1)
+        if func is _NATIVE_SDPA:
+            query, key, value = args[:3]
+            options = dict(kwargs)
+            for name, val in zip(('attn_mask', 'dropout_p', 'is_causal'), args[3:]):
+                options[name] = val
+            if query.shape[-2] != self.sequence_length or key.shape[-2] != self.sequence_length:
+                raise ValueError('partitioned recompute requires complete square attention')
+            if options.get('attn_mask') is not None or options.get('dropout_p', 0.0) != 0.0 or not options.get('is_causal', False):
+                raise ValueError('partitioned recompute requires unmasked causal inference')
+            def prefill_layout(t):
+                return t[..., :self.prompt_length, :].transpose(1, 2).clone(
+                    memory_format=torch.contiguous_format).transpose(1, 2)
+            parts = [func(prefill_layout(query), prefill_layout(key), prefill_layout(value), **options)]
+            options['is_causal'] = False
+            for i in range(self.prompt_length, self.sequence_length):
+                parts.append(func(query[..., i:i+1, :].contiguous(),
+                                  key[..., :i+1, :].contiguous(),
+                                  value[..., :i+1, :].contiguous(), **options))
+            return torch.cat(parts, dim=-2)
+        return func(*args, **kwargs)
+
+
 @dataclass
 class DeepProbeConfig:
     language_model: str = "ByteDance/Ouro-1.4B"
@@ -218,14 +277,24 @@ class DeepProbeVLM(nn.Module):
         return embeds
 
     def _language_forward(self, *, inputs_embeds, attention_mask, use_cache=False,
-                          past_key_values=None, last_token_logits=False):
+                          past_key_values=None, last_token_logits=False, no_cache_prompt_length=None):
         kwargs = dict(inputs_embeds=inputs_embeds, attention_mask=attention_mask, labels=None,
                       use_cache=use_cache, past_key_values=past_key_values, return_dict=True)
         if self.deep_config.language_backend == "ouro":
             kwargs.update(exit_at_step=self.deep_config.num_loops - 1, use_weighted_exit=False)
         if last_token_logits:
             kwargs["logits_to_keep"] = 1
-        return self.language_model(**kwargs)
+        scope = nullcontext()
+        if no_cache_prompt_length is not None:
+            length = inputs_embeds.shape[1]
+            if use_cache or past_key_values is not None or type(no_cache_prompt_length) is not int or not 0 < no_cache_prompt_length <= length:
+                raise ValueError("invalid stateless prefix recomputation request")
+            if torch.is_grad_enabled():
+                raise ValueError("partitioned recompute is inference-only")
+            if length > no_cache_prompt_length:
+                scope = _ReferencePartitionedRecompute(no_cache_prompt_length, length)
+        with scope:
+            return self.language_model(**kwargs)
 
     def _require_last_token_logits_support(self):
         """A generic **kwargs parameter is not proof that the head supports slicing."""
@@ -260,7 +329,9 @@ class DeepProbeVLM(nn.Module):
         """Reference single-example decoding with untouched native per-loop KV.
 
         Cache reuse is across decoded tokens, never across recurrence depths.
-        No-cache mode is an explicit correctness/latency comparison.
+        No-cache mode recomputes the full prefix with prompt/decode partitions
+        matching reference operation shapes. It stores no KV between steps;
+        its changed cost requires a fresh benchmark, not the old latency data.
         Last-token projection and Triton pooling are opt-in inference paths;
         neither changes the training forward or historical reference defaults.
         """
@@ -287,7 +358,8 @@ class DeepProbeVLM(nn.Module):
             with torch.profiler.record_function("deepprobe." + phase) if profile_ranges else nullcontext():
                 outputs = self._language_forward(inputs_embeds=current, attention_mask=attention_mask,
                                                  use_cache=use_cache, past_key_values=past,
-                                                 last_token_logits=last_token_logits)
+                                                 last_token_logits=last_token_logits,
+                                                 no_cache_prompt_length=None if use_cache else embeds.shape[1])
             token = outputs.logits[:, -1].argmax(-1, keepdim=True)
             generated.append(token)
             if eos_token_id is not None and token.item() == eos_token_id:

@@ -35,6 +35,26 @@ def direct_bin_reference(states, weights, grid):
 
 
 class CudaPoolContractTest(unittest.TestCase):
+    def test_output_storage_preserves_reference_bfloat16_projection_path(self):
+        from deepprobe_vlm.modeling import SpatialPoolProjector
+        torch.manual_seed(17)
+        torch.set_num_threads(1)
+        states = torch.randn(2, 49, 37, dtype=torch.bfloat16)
+        weights = torch.rand(2, 49, 1).clamp_min(1e-6)
+        reference = cuda_pool.reference_weighted_spatial_pool(states, weights, 3)
+        allocated = cuda_pool._allocate_output(states, 3)
+        self.assertEqual(allocated.stride(), reference.stride())
+        self.assertFalse(allocated.is_contiguous())
+        allocated.copy_(reference)
+        layer = SpatialPoolProjector(37, 64, 3).bfloat16().eval().projection
+        with torch.inference_mode():
+            expected = layer(reference.bfloat16())
+            torch.testing.assert_close(layer(allocated.bfloat16()), expected, atol=0, rtol=0)
+            # The old contiguous output changes Linear's bias-rounding path
+            # even when pooling values are identical. A numerical allclose
+            # check on pooling alone cannot catch this regression.
+            self.assertFalse(torch.equal(layer(reference.contiguous().bfloat16()), expected))
+
     def test_separable_reference_matches_direct_bins_for_both_dtypes_and_edges(self):
         for side, grid, channels in ((7, 3, 5), (8, 4, 37), (27, 4, 17), (7, 1, 1), (7, 7, 9)):
             for dtype in (torch.bfloat16, torch.float32):
@@ -182,7 +202,15 @@ class CudaPoolRealGpuTest(unittest.TestCase):
                     actual = cuda_pool.weighted_spatial_pool(states, weights, grid)
                     torch.cuda.synchronize()
                     self.assertEqual(actual.dtype, torch.float32)
-                    torch.testing.assert_close(actual, expected, rtol=3e-5, atol=3e-5)
+                    self.assertEqual(actual.stride(), expected.stride())
+                    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+                    from deepprobe_vlm.modeling import SpatialPoolProjector
+                    projector = SpatialPoolProjector(channels, 64, grid).cuda().to(dtype).eval()
+                    torch.testing.assert_close(projector(states, backend="triton"),
+                                               projector(states), rtol=0, atol=0)
+                    meta = cuda_pool.last_launch_metadata()
+                    self.assertEqual(meta["algorithm"], "hybrid_triton_pointwise_torch_separable_matmul")
+                    self.assertFalse(meta["fully_fused"])
                     self.assertFalse(cuda_pool.last_launch_metadata()["fallback_used"])
                     self.assertEqual(cuda_pool.last_launch_metadata()["backend"], "triton")
 

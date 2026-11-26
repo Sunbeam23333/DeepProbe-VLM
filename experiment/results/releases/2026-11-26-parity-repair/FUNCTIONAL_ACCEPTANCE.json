@@ -1,0 +1,32 @@
+{
+  "status": "FROZEN_32_SAMPLE_FUNCTIONAL_PARITY_ACCEPTED",
+  "accepted_utc": "2026-11-26T09:01:22.815830+00:00",
+  "sample_count": 32,
+  "exact_token_passes": {
+    "no_cache": 32,
+    "last_token": 32,
+    "triton_pool": 32,
+    "both": 32
+  },
+  "no_cache_evidence_version": "v5",
+  "cached_optimization_evidence_version": "v3",
+  "reference_sequences_unchanged": true,
+  "dtype": "bfloat16",
+  "max_new_tokens": 16,
+  "eos_protocol_unchanged": true,
+  "no_cache_algorithm": "stateless_reference_partitioned_recompute_v2",
+  "gpu_tests_passed": 20,
+  "latency_acceptance": false,
+  "scientific_suite_complete": false,
+  "training_resumed": false,
+  "migration_acceptance": false,
+  "limitations": [
+    "Bounded to original32 frozen samples and pinned B300/runtime/checkpoint.",
+    "Changed hybrid pooling and stateless partitioned recomputation require fresh latency/cost measurements.",
+    "No claim of fully fused Triton pooling speedup."
+  ],
+  "request_sha256": "53fc55b4539d0fee9727aec85265bce49681dac484084c56c5d13c40aa6c3ec0",
+  "modelscope_prefix": "releases/2026-11-26-parity-repair/",
+  "scope": "Frozen32 examples, BF16, max16 new tokens and original EOS; functional parity only.",
+  "job_uid": "eea0bd32-0438-4752-8a20-0da2c6d08815"
+}

@@ -216,7 +216,12 @@ class InferenceOptimizationsTest(unittest.TestCase):
                         self.assertEqual(len(language.calls), len(expected))
                         # One final token concat, then only necessary mask and
                         # (when uncached) growing-prefix concatenations.
-                        self.assertEqual(cat.call_count, 1 + (len(expected) - 1) * (1 if use_cache else 2))
+                        # Internal partition assembly is part of the new
+                        # uncached computation, not unused generation-tail work.
+                        generation_cats = [c for c in cat.call_args_list
+                                           if isinstance(c.args[0], tuple)
+                                           or not c.args[0][0].is_floating_point()]
+                        self.assertEqual(len(generation_cats), 1 + (len(expected) - 1) * (1 if use_cache else 2))
 
     def test_missing_native_cache_still_fails_at_final_budget_token(self):
         for sliced in (False, True):
