@@ -1,4 +1,23 @@
-# Experiment status — 2026-11-26
+# Experiment status — 2026-12-04
+
+## Current snapshot — December 4
+
+Accepted scientific totals remain **7/34 training stages, 3/18 complete models
+and 6/36 evaluations**. No new scientific result was found in the inspected
+records. Remaining work is **27 training stages, 15 complete models and 30
+evaluations**, plus fresh latency/cost measurements, comparisons and statistics.
+The November 26 repair passed frozen token parity; it is not performance acceptance.
+
+At **23:55 Beijing**, ali-gpu/stream had **0 unrequested GPUs**, **0 free eight-GPU
+nodes**, and **0 active DeepProbe Pods**. All six F4/F8/F16 cache READY records
+were present. A repaired-source full-suite launch still needs fresh binding,
+history reuse, storage admission and server dry-run. The user-paused monitor
+remains paused. Archive verification below is dated November 26, not a fresh
+large-payload recheck; the full migration remains incomplete.
+
+See the [December 4 progress report](releases/2026-12-04-progress/README.md) and
+[machine-readable evidence index](releases/2026-12-04-progress/progress.json).
+Older sections below are dated historical snapshots.
 
 ## Inference parity repaired — November 26, 17:00 Beijing
 

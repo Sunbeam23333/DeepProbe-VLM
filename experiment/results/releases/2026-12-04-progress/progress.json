@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "snapshot_date_beijing": "2026-12-04",
+  "publication_kind": "Evidence-based progress summary; no new scientific experiment",
+  "source_commit": "d2a6c53be83c289b78fa958e504803b0c6b06974",
+  "scientific_suite_complete": false,
+  "accepted": {
+    "training_stages": 7,
+    "complete_models": 3,
+    "evaluations": 6,
+    "historical_latency_measurement_runs": 5,
+    "suite_latency_comparisons": 0
+  },
+  "planned": {
+    "training_stages": 34,
+    "complete_models": 18,
+    "evaluations": 36,
+    "latency_measurement_runs": 15,
+    "suite_latency_comparisons": 12
+  },
+  "remaining": {
+    "training_stages": 27,
+    "complete_models": 15,
+    "evaluations": 30,
+    "new_algorithm_latency_measurements_required": true,
+    "suite_latency_comparisons": 12
+  },
+  "task_counts": {
+    "gate": 1,
+    "train": 34,
+    "archive": 52,
+    "evaluate": 36,
+    "latency": 15,
+    "compare_latency": 12,
+    "cleanup": 34,
+    "aggregate": 1
+  },
+  "benchmark_results_seed17": {
+    "videomme899": {
+      "r1": {
+        "correct": 171,
+        "qa": 2697,
+        "accuracy": 0.06340378197997776
+      },
+      "r2": {
+        "correct": 498,
+        "qa": 2697,
+        "accuracy": 0.1846496106785317
+      },
+      "r4": {
+        "correct": 550,
+        "qa": 2697,
+        "accuracy": 0.2039302929180571
+      }
+    },
+    "tempcompass": {
+      "r1": {
+        "correct": 672,
+        "qa": 1580,
+        "accuracy": 0.4253164556962025
+      },
+      "r2": {
+        "correct": 797,
+        "qa": 1580,
+        "accuracy": 0.5044303797468355
+      },
+      "r4": {
+        "correct": 877,
+        "qa": 1580,
+        "accuracy": 0.5550632911392405
+      }
+    }
+  },
+  "functional_parity": {
+    "accepted_date_beijing": "2026-11-26",
+    "frozen_samples": 32,
+    "mode_passes": {
+      "no_cache": 32,
+      "last_token": 32,
+      "hybrid_pool": 32,
+      "both": 32
+    },
+    "gpu_regression_tests_passed": 20,
+    "evidence_versions": {
+      "no_cache": "v5",
+      "cached_optimizations": "v3"
+    },
+    "fresh_latency_acceptance": false
+  },
+  "live_observation": {
+    "checked_at": "2026-12-04T23:55:07.812658+08:00",
+    "cluster": "ali-gpu",
+    "pool": "stream",
+    "unrequested_gpu_count": 0,
+    "whole_free_8_gpu_nodes": 0,
+    "explicit_stream_selector_pending_gpu_requests": {
+      "normal": 128,
+      "low": 48
+    },
+    "active_project_pod_count": 0,
+    "cache_ready_records": 6,
+    "cache_payloads_rehashed_this_check": false,
+    "scope": "Read-only node allocation/Pod snapshot, known run directories and READY metadata. a12 COMPLETED receipts re-read separately; no later accepted training found in inspected records."
+  },
+  "pipeline": {
+    "workflow": "experiment/scripts/operations/complete_experiment_suite.py",
+    "runner": "experiment/scripts/operations/run_experiment_suite.py",
+    "operational_tasks": 185,
+    "fresh_repaired_source_deployment_admitted": false,
+    "next_launch_priority": "normal",
+    "next_launch_single_node_gpus": 8,
+    "strict_project_home_byte_limit": 150000000000
+  },
+  "archive": {
+    "last_verified_publication_date": "2026-11-26",
+    "modelscope_prefix": "releases/2026-11-26-parity-repair/",
+    "release_files": 19,
+    "release_bytes": 142089386,
+    "historical_full_get_sha_verified": true,
+    "existing_critical_shards_reconciled": 420,
+    "full_migration_shards_planned": 877,
+    "full_migration_accepted": false,
+    "large_payloads_reverified_on_snapshot_date": false,
+    "new_training_weights_since_repair": false
+  },
+  "automation": "PAUSED_BY_USER",
+  "limitations": [
+    "Seed17 results only; no multi-seed robustness claim.",
+    "Video-MME covers the declared 899-video subset, not the official full 900-video result.",
+    "High invalid-response rates limit Video-MME interpretation; invalid responses remain incorrect.",
+    "Functional parity acceptance does not validate new latency or cost.",
+    "Archive verification dates remain historical; no fresh full migration acceptance."
+  ],
+  "sources": [
+    {
+      "path": "experiment/configs/experiment_suite.json",
+      "bytes": 121825,
+      "sha256": "be12c2aa1f48699fe603be9f84ccc83e7b843b315bfa14495464813337e93cd0"
+    },
+    {
+      "path": "experiment/results/accepted_results.json",
+      "bytes": 8623,
+      "sha256": "3607850d36c92f1e45fa316f38c92ac1ee12a352942ee58304b65ce3c1955383"
+    },
+    {
+      "path": "experiment/results/R4_SFT_ACCEPTED_20261121.json",
+      "bytes": 2218,
+      "sha256": "ed3567447f8152a95617bc653aace136b25a6ea5ddaebb18bc66701f2323a527"
+    },
+    {
+      "path": "experiment/results/R4_EVALUATION_20261121.json",
+      "bytes": 6633,
+      "sha256": "ad59a7e23a708fcb440ea7cb18948907111efe842f0dc17178606e78b786628d"
+    },
+    {
+      "path": "experiment/results/R4_LATENCY_PARITY_20261121.json",
+      "bytes": 7237,
+      "sha256": "f4edeecbffe1ae56195dcae73b769fad27ba50d3eb101fbe54593ca96c874a70"
+    },
+    {
+      "path": "experiment/results/releases/2026-11-26-parity-repair/FUNCTIONAL_ACCEPTANCE.json",
+      "bytes": 1254,
+      "sha256": "3da9bb72b8dbc4d5c883a5c13ba0f4f4dd201253e0a1605c1e99b21984c6c545"
+    },
+    {
+      "path": "experiment/results/releases/2026-11-26-parity-repair/MODELSCOPE_PUBLICATION.json",
+      "bytes": 6130,
+      "sha256": "98f23d7c6689045a9ba73aacef1ed8aa08fc1e77fdcead5d733ea5df5dc46f13"
+    }
+  ]
+}
